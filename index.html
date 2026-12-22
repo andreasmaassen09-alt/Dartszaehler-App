@@ -30,6 +30,7 @@
   --green: #1d7a4a;
   --warn: #9a5b00;
   --gold: #946200;
+  --hbg: #eef1ec; --hline: .5;
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -37,12 +38,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0e1411; --surface: #161e19; --surface2: #1f2923; --ink: #e8f0ea; --muted: #94a59a;
     --line: #2b372f; --red: #ff5c52; --red-ink: #1a0806; --green: #47c585; --warn: #e8a53a; --gold: #f2c14e;
+    --hbg: #070909; --hline: 1;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0e1411; --surface: #161e19; --surface2: #1f2923; --ink: #e8f0ea; --muted: #94a59a;
   --line: #2b372f; --red: #ff5c52; --red-ink: #1a0806; --green: #47c585; --warn: #e8a53a; --gold: #f2c14e;
+  --hbg: #070909; --hline: 1;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -331,6 +334,100 @@ details ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size
 .modal-box .who { min-height: 64px; font-size: 20px; font-weight: 700; justify-content: flex-start; padding: 0 18px; }
 .modal-box .who small { font-weight: 500; color: var(--muted); margin-left: auto; }
 @media (max-width: 420px) { .calib { grid-template-columns: 84px 1fr; } .calib svg { width: 84px; height: 84px; } }
+
+/* Hintergrund Hauptbildschirm: feine rote Lichtbögen */
+body.onhome { background: var(--hbg); }
+.hbg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.hbg svg { width: 100%; height: 100%; display: block; }
+.hbg path { fill: none; stroke: var(--red); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hbg .core { stroke: var(--gold); }
+.hbg .lines { opacity: var(--hline); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--red) 55%, transparent)); animation: hglow 9s ease-in-out infinite; }
+@keyframes hglow { 50% { opacity: calc(var(--hline) * .72); } }
+@media (prefers-reduced-motion: reduce) { .hbg .lines { animation: none; } }
+body.onhome .bar { position: relative; }
+/* Training */
+.tile.train { grid-column: 1 / -1; min-height: 118px; position: relative; padding-right: 130px; }
+.tile.train .t-title { font-size: 44px; }
+.tile .t-art { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 80px; height: 80px; }
+.modes { display: grid; gap: 12px; }
+.mode { display: grid; grid-template-columns: 1fr 112px; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; min-height: 120px; }
+.mode:hover { border-color: var(--muted); }
+.mode .m-title { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.05; display: block; }
+.mode .m-desc { color: var(--muted); font-size: 14px; display: block; margin-top: 4px; }
+.mode .m-best { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; display: block; margin-top: 8px; color: var(--green); }
+.mode .tz { width: 100px; height: 100px; }
+.mode.m-cricket { grid-template-columns: 1fr; gap: 8px; }
+.mode.m-cricket .tz { width: 100%; max-width: 340px; height: auto; }
+.tz svg { display: block; width: 100%; height: 100%; }
+.tz text { fill: var(--ink); font-family: var(--font-display); font-weight: 700; text-anchor: middle; }
+.tz .g { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.tz .nd circle { fill: var(--surface); stroke: var(--line); stroke-width: 2.5; }
+.tz .nd text { font-size: 13px; }
+.tz .nd.done circle { fill: var(--green); stroke: var(--green); }
+.tz .nd.done text, .tz .cl.done text { fill: var(--red-ink); }
+.tz .nd.cur circle { stroke: var(--red); stroke-width: 4; fill: color-mix(in srgb, var(--red) 14%, var(--surface)); }
+.tz .nd.cur { animation: tzpulse 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes tzpulse { 50% { transform: scale(1.14); } }
+@media (prefers-reduced-motion: reduce) { .tz .nd.cur { animation: none; } }
+.tz .core { fill: var(--surface2); stroke: var(--red); stroke-width: 5; }
+.tz .core.done { fill: var(--green); stroke: var(--green); }
+.tz .core2 { fill: none; stroke: var(--green); stroke-width: 3; }
+.tz .core.done ~ text { fill: var(--red-ink); }
+.tz .big { font-size: 52px; }
+.tz .mid { font-size: 18px; fill: var(--muted); }
+.tz .mk { fill: none; stroke: var(--line); stroke-width: 4.5; stroke-linecap: round; }
+.tz .mk.on { stroke: var(--green); }
+.tz .cl circle { fill: var(--surface); stroke: var(--line); stroke-width: 2.5; }
+.tz .cl.part circle { stroke: var(--ink); }
+.tz .cl.done circle { fill: var(--green); stroke: var(--green); }
+.tz .cl text { font-size: 16px; }
+.tz .sg { fill: none; stroke: var(--line); stroke-width: 12; }
+.tz .sg.on { stroke: var(--green); }
+.tz .sg.cur { stroke: var(--red); }
+.tz .dot { fill: none; stroke: var(--muted); stroke-width: 2; }
+.tz .dot.on { fill: var(--ink); stroke: var(--ink); }
+.trainbox { display: grid; grid-template-columns: 190px 1fr; gap: 16px; align-items: center; }
+.trainbox.m-cricket { grid-template-columns: 1fr; gap: 10px; }
+.trainbox .tz { width: 190px; height: 190px; }
+.trainbox.m-cricket .tz { width: 100%; height: auto; max-width: 420px; margin-inline: auto; }
+.tinfo { display: grid; gap: 8px; min-width: 0; }
+.tinfo .turn-head { flex-direction: column; align-items: flex-start; gap: 0; }
+.tinfo .tline { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+.tinfo .tnote { color: var(--muted); font-size: 14px; min-height: 1.3em; }
+.tinfo .slot { cursor: default; min-height: 56px; }
+.tinfo .row { margin-top: 4px; }
+.t-stat { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .mode { grid-template-columns: 1fr 88px; } .mode .tz { width: 88px; height: 88px; } .mode.m-cricket { grid-template-columns: 1fr; } .mode.m-cricket .tz { width: 100%; height: auto; } .tile.train { padding-right: 104px; } .tile .t-art { width: 62px; height: 62px; right: 14px; } .tile.train .t-title { font-size: 38px; } }
+@media (max-width: 700px) {
+  .ingame .trainbox { grid-template-columns: 112px 1fr; gap: 8px; padding: 8px 10px; }
+  .ingame .trainbox.m-cricket { grid-template-columns: 1fr; gap: 4px; }
+  .ingame .trainbox .tz { width: 100px; height: 100px; }
+  .ingame .trainbox.m-cricket .tz { width: 100%; height: 60px; max-width: none; }
+  .ingame .tinfo { gap: 4px; }
+  .ingame .tinfo .tline { font-size: 14px; line-height: 1.2; }
+  .ingame .tinfo .tnote { font-size: 12px; min-height: 0; }
+  .ingame .tinfo .slot { min-height: 36px; }
+  .ingame .tinfo .row { margin-top: 2px; }
+  .ingame .tinfo .row .btn { min-height: 34px; padding: 0 10px; font-size: 14px; }
+  .ingame .tinfo .turn-head h3 { font-size: 15px; }
+  .ingame #trainSum { gap: 8px; padding: 12px; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .ingame .trainbox { grid-template-columns: 92px 1fr; }
+  .ingame .trainbox .tz { width: 92px; height: 92px; }
+  .ingame .trainbox.m-cricket .tz { height: 48px; }
+}
+#trainSum { display: grid; gap: 10px; }
+#game.final .grid { grid-template-columns: 1fr; }
+#game.final #scoreTop, #game.final .input { display: none; }
+#game.final #winBox, #game.final #trainSum { padding: 28px clamp(16px, 4vw, 48px); gap: 16px; text-align: center; }
+#game.final #winBox .big-name, #game.final #trainSum .big-name { font-size: clamp(48px, 9vw, 84px); }
+#game.final #winOut { font-size: clamp(18px, 3vw, 26px); }
+#game.final #winScore { font-size: clamp(16px, 2.4vw, 22px); }
+#game.final table { font-size: clamp(16px, 2.6vw, 24px); width: 100%; }
+#game.final th, #game.final td { padding: 12px 10px; }
+#game.final .row .btn { min-height: 54px; font-size: 18px; flex: 1 1 160px; max-width: 280px; }
+#trainSum .big-name { font-family: var(--font-display); font-weight: 700; font-size: 38px; line-height: 1; }
 </style>
 </head>
 <body>
@@ -345,8 +442,32 @@ details ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size
   </header>
 
   <section id="home" aria-label="Startbildschirm">
+    <div class="hbg" aria-hidden="true"><svg viewBox="0 0 1536 651" preserveAspectRatio="none"><g class="lines">
+      <g>
+        <path d="M40 0 C120 190 330 400 478 651" stroke-width="1.7" opacity=".9"/>
+        <path d="M85 0 C170 180 300 360 336 651" stroke-width="1.1" opacity=".55"/>
+        <path d="M122 0 C190 160 290 330 318 651" stroke-width=".8" opacity=".35"/>
+        <path d="M262 0 C238 190 380 390 470 651" stroke-width="1.4" opacity=".75"/>
+        <path d="M300 30 C284 190 400 380 520 570" stroke-width=".8" opacity=".35"/>
+        <path d="M345 0 C300 120 320 240 440 420" stroke-width=".8" opacity=".3"/>
+        <path d="M40 120 C150 260 290 430 300 651" stroke-width="1" opacity=".45"/>
+        <path class="core" d="M165 185 C215 240 265 295 335 385" stroke-width="2.2" opacity=".55"/>
+      </g>
+      <g transform="translate(1536 0) scale(-1 1)">
+        <path d="M40 0 C120 190 330 400 478 651" stroke-width="1.7" opacity=".9"/>
+        <path d="M85 0 C170 180 300 360 336 651" stroke-width="1.1" opacity=".55"/>
+        <path d="M122 0 C190 160 290 330 318 651" stroke-width=".8" opacity=".35"/>
+        <path d="M262 0 C238 190 380 390 470 651" stroke-width="1.4" opacity=".75"/>
+        <path d="M300 30 C284 190 400 380 520 570" stroke-width=".8" opacity=".35"/>
+        <path d="M345 0 C300 120 320 240 440 420" stroke-width=".8" opacity=".3"/>
+        <path d="M40 120 C150 260 290 430 300 651" stroke-width="1" opacity=".45"/>
+        <path class="core" d="M165 185 C215 240 265 295 335 385" stroke-width="2.2" opacity=".55"/>
+      </g>
+    </g></svg></div>
     <div class="tiles">
       <button class="tile primary" id="tGame" type="button"><span class="t-title">Spiel</span><span class="t-sub">Neue Runde X01 starten: 301, 501 oder 701</span></button>
+      <button class="tile train" id="tTrain" type="button"><span class="t-title">Training</span><span class="t-sub" id="homeTr">Around the Clock, Cricket und 41–60 Double Out</span>
+        <svg class="t-art" viewBox="-50 -50 100 100" aria-hidden="true" style="color:var(--ink)"><g transform="translate(-7 -20) rotate(136) scale(.72)"><path d="M46 -2 L66 0 L46 2Z" fill="currentColor"/><rect x="14" y="-4.2" width="32" height="8.4" rx="2" fill="currentColor"/><path d="M20 -4.2V4.2M26 -4.2V4.2M32 -4.2V4.2M38 -4.2V4.2" stroke="var(--surface)" stroke-width="1.8"/><rect x="-12" y="-1.4" width="26" height="2.8" fill="currentColor"/><path d="M-10 0 L-26 -13 L-56 -11 L-47 0 L-56 11 L-26 13Z" fill="currentColor"/><path d="M-22 -3 L-47 -6 M-22 3 L-47 6" stroke="var(--surface)" stroke-width="1.6" fill="none"/></g><g transform="translate(1 0) rotate(145) scale(.72)"><path d="M46 -2 L66 0 L46 2Z" fill="currentColor"/><rect x="14" y="-4.2" width="32" height="8.4" rx="2" fill="currentColor"/><path d="M20 -4.2V4.2M26 -4.2V4.2M32 -4.2V4.2M38 -4.2V4.2" stroke="var(--surface)" stroke-width="1.8"/><rect x="-12" y="-1.4" width="26" height="2.8" fill="currentColor"/><path d="M-10 0 L-26 -13 L-56 -11 L-47 0 L-56 11 L-26 13Z" fill="currentColor"/><path d="M-22 -3 L-47 -6 M-22 3 L-47 6" stroke="var(--surface)" stroke-width="1.6" fill="none"/></g><g transform="translate(9 20) rotate(154) scale(.72)"><path d="M46 -2 L66 0 L46 2Z" fill="currentColor"/><rect x="14" y="-4.2" width="32" height="8.4" rx="2" fill="currentColor"/><path d="M20 -4.2V4.2M26 -4.2V4.2M32 -4.2V4.2M38 -4.2V4.2" stroke="var(--surface)" stroke-width="1.8"/><rect x="-12" y="-1.4" width="26" height="2.8" fill="currentColor"/><path d="M-10 0 L-26 -13 L-56 -11 L-47 0 L-56 11 L-26 13Z" fill="currentColor"/><path d="M-22 -3 L-47 -6 M-22 3 L-47 6" stroke="var(--surface)" stroke-width="1.6" fill="none"/></g></svg></button>
       <button class="tile" id="tPlayers" type="button"><span class="t-title">Spieler</span><span class="t-sub" id="homePl"></span></button>
       <button class="tile" id="tStats" type="button"><span class="t-title">Statistiken</span><span class="t-sub" id="homeSt"></span></button>
     </div>
@@ -408,6 +529,13 @@ details ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size
     <p class="hint">Die Kamera richtest du nach dem Start ein. Ohne Kamera zählst du per Tippen.</p>
   </section>
 
+  <section id="viewTrain" class="narrow stack" hidden aria-labelledby="trTitle">
+    <h2 id="trTitle">Training</h2>
+    <div class="slot-row"><span class="lbl">Spieler</span><select id="trPlayer" aria-label="Trainingsspieler"></select></div>
+    <div class="modes" id="modeList"></div>
+    <p class="hint">Training läuft für einen Spieler. Du wirfst mit der Kamera oder tippst die Darts ein.</p>
+  </section>
+
   <section id="viewPlayers" class="narrow" hidden aria-labelledby="plTitle">
     <div class="card stack">
       <h2 id="plTitle">Spieler</h2>
@@ -434,6 +562,20 @@ details ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size
     <div class="grid">
       <div class="stack" id="leftCol">
        <div id="scoreTop" class="stack">
+        <div class="card trainbox" id="trainBox" hidden>
+          <div class="tz" id="trainViz" aria-hidden="true"></div>
+          <div class="tinfo">
+            <div class="turn-head"><h3 id="trainTitle"></h3><span class="t-stat" id="trainStat"></span></div>
+            <p class="tline" id="trainLine" aria-live="polite"></p>
+            <div class="slots" id="trainSlots"></div>
+            <p class="tnote" id="trainNote"></p>
+            <div class="row">
+              <button class="btn" id="btnTUndo" type="button">Rückgängig</button>
+              <button class="btn primary" id="btnTNext" type="button" hidden>Nächste Runde</button>
+              <button class="btn" id="btnTDone" type="button" hidden>Fertig</button>
+            </div>
+          </div>
+        </div>
         <div class="match-info" id="matchInfo" hidden></div>
         <div id="players" class="players"></div>
         <div class="card" id="turnCard">
@@ -447,6 +589,18 @@ details ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size
           </div>
         </div>
        </div>
+        <div class="card" id="trainSum" hidden>
+          <span class="lbl" style="margin:0" id="tsLbl">Training beendet</span>
+          <div class="big-name" id="tsTitle"></div>
+          <p id="tsRecord" style="font-weight:600"></p>
+          <div class="tablewrap"><table id="tsTable" aria-label="Trainingsergebnis"></table></div>
+          <div class="row" style="justify-content:center">
+            <button class="btn primary" id="btnTAgain" type="button">Nochmal</button>
+            <button class="btn" id="btnTMenu" type="button">Training</button>
+            <button class="btn ghost" id="btnTHome" type="button">Zum Start</button>
+            <button class="btn" id="btnTUndoEnd" type="button">Letzten Wurf zurück</button>
+          </div>
+        </div>
         <div class="card" id="winBox" hidden>
           <span class="lbl" style="margin:0" id="winLbl">Spiel beendet</span>
           <div class="big-name" id="winName"></div>
@@ -458,6 +612,7 @@ details ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size
             <button class="btn primary" id="btnRematch" type="button">Revanche</button>
             <button class="btn" id="btnBack" type="button">Neues Spiel</button>
             <button class="btn ghost" id="btnHome2" type="button">Zum Start</button>
+            <button class="btn" id="btnUndoEnd" type="button" hidden>Letzten Wurf zurück</button>
           </div>
         </div>
       </div>
@@ -867,6 +1022,67 @@ function cpuAverage(games, pid, seed) {
   const w = Math.min(1, darts / 60), base = seed == null ? stat : w * stat + (1 - w) * seed;
   return { avg: Math.min(100, Math.max(20, base * 1.04 + 1)), stats: true, life, recent, darts };
 }
+
+/* ---- Training ---- */
+const CRICKET_T = [20, 19, 18, 17, 16, 15, 25];
+const TRAIN_MIN = 41, TRAIN_MAX = 60;
+function newTrain(mode, name, pid) {
+  const t = { mode, darts: 0, rounds: 1, done: false, hits: 0 };
+  if (mode === 'clock') t.idx = 0;
+  if (mode === 'cricket') { t.marks = CRICKET_T.map(() => 0); t.useful = 0; }
+  if (mode === 'finish') { t.level = TRAIN_MIN; t.rem = TRAIN_MIN; t.max = TRAIN_MIN; t.ok = 0; t.fail = 0; t.streak = 0; t.best = 0; t.log = []; t.last = ''; }
+  return { train: t, players: [{ name, pid: pid || null, cpu: false }], cur: 0, turn: [], pending: false, winner: -1, matchWinner: -1, bust: false, note: '' };
+}
+const clockTarget = t => t.idx < 20 ? t.idx + 1 : 25;
+function trainDart(S, d) {
+  const t = S.train; S.turn.push(d); t.darts++; S.note = ''; let end = false;
+  if (t.mode === 'clock') {
+    if (d.mult > 0 && d.num === clockTarget(t)) { t.idx++; t.hits++; S.note = t.idx >= 21 ? 'Bull getroffen' : 'Treffer. Weiter mit ' + (clockTarget(t) === 25 ? 'Bull' : clockTarget(t)); }
+    else S.note = 'Daneben';
+    if (t.idx >= 21) t.done = true;
+  } else if (t.mode === 'cricket') {
+    const i = d.mult > 0 ? CRICKET_T.indexOf(d.num) : -1;
+    if (i >= 0 && t.marks[i] < 3) { const add = Math.min(d.mult, 3 - t.marks[i]); t.marks[i] += add; t.useful += add; t.hits++; S.note = add + (add === 1 ? ' Mark' : ' Marks') + ' auf ' + (d.num === 25 ? 'Bull' : d.num) + (t.marks[i] >= 3 ? ', zu' : ''); }
+    else S.note = i >= 0 ? 'Schon zu' : 'Kein Treffer';
+    if (t.marks.every(m => m >= 3)) t.done = true;
+  } else {
+    if (!S.turn.length || S.turn.length === 1) t.from = S.turn.length === 1 ? t.level : t.from;
+    t.rem -= d.score;
+    const fin = () => { t.log.push({ l: t.level, ok: t.last === 'ok' ? 1 : 0, d: S.turn.length }); end = true; };
+    if (t.rem === 0 && d.isDouble) {
+      t.ok++; t.streak++; t.best = Math.max(t.best, t.streak); t.last = 'ok'; fin();
+      if (t.level >= TRAIN_MAX) { t.done = true; S.note = 'Checkout. Alle Stufen bis ' + TRAIN_MAX + ' geschafft'; }
+      else { t.level++; t.max = Math.max(t.max, t.level); S.note = 'Checkout. Weiter mit ' + t.level; }
+    } else if (t.rem < 2 || S.turn.length >= 3) {
+      const bust = t.rem < 2; t.fail++; t.streak = 0; t.last = bust ? 'bust' : 'fail'; fin();
+      t.level = Math.max(TRAIN_MIN, t.level - 1); S.bust = bust;
+      S.note = (bust ? 'Überworfen' : 'Nicht geschafft') + '. Weiter mit ' + t.level;
+    } else S.note = 'Rest ' + t.rem;
+  }
+  if (t.done) { S.winner = 0; S.matchWinner = 0; S.pending = false; }
+  else if (end || S.turn.length >= 3) S.pending = true;
+  return S;
+}
+function trainNext(S) {
+  const t = S.train; S.turn = []; S.pending = false; S.bust = false; S.note = ''; t.rounds++;
+  if (t.mode === 'finish') { t.rem = t.level; t.last = ''; }
+  return S;
+}
+function trainFinish(S) { S.train.done = true; S.winner = 0; S.matchWinner = 0; S.pending = false; return S; }
+function trainRecord(S) {
+  const t = S.train, p = S.players[0], r = { id: S.gid, ts: S.ts, mode: t.mode, pid: p.pid || null, name: p.name, darts: t.darts, rounds: t.rounds };
+  if (t.mode === 'clock') { r.done = t.idx >= 21; r.hits = t.hits; }
+  else if (t.mode === 'cricket') { r.done = t.marks.every(m => m >= 3); r.mpr = t.darts ? +(t.useful / t.darts * 3).toFixed(2) : 0; }
+  else { r.max = t.max; r.ok = t.ok; r.fail = t.fail; r.streak = t.best; r.rounds = t.ok + t.fail; r.done = t.ok + t.fail > 0; }
+  return r;
+}
+const trainBetter = (a, b, mode) => !b || (mode === 'finish' ? (a.max > b.max || (a.max === b.max && a.ok > b.ok)) : a.darts < b.darts);
+function trainBest(list, mode, pid) {
+  let best = null;
+  list.filter(r => r.mode === mode && (r.pid || null) === (pid || null) && r.done).forEach(r => { if (trainBetter(r, best, mode)) best = r; });
+  return best;
+}
+
 /* ---- Automatische Board-Erkennung ---- */
 /* ---------- Automatische Board-Erkennung ---------- */
 // Das Board wird an seinen roten und grünen Ringen gefunden. Daraus entsteht erst eine Ellipse (grobe Lage), dann das Farbmuster
@@ -1093,6 +1309,7 @@ const CPU = '__cpu';
 const getPlayers = () => store.get('dart.players', []);
 const getGames = () => store.get('dart.games', []);
 const getMatches = () => store.get('dart.matches', []);
+const getTrain = () => store.get('dart.train', []);
 const trivialCfg = c => !c || (c.setsToWin === 1 && c.legsToWin === 1);
 function matchRecord(G) {
   return { id: G.mid, ts: G.ts, start: G.start, dbl: G.dbl, cfg: G.cfg, win: G.players[G.matchWinner].pid || null,
@@ -1252,17 +1469,18 @@ $('#segMode0').addEventListener('click', e => { const b = e.target.closest('butt
 $('#segMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.v); });
 
 /* Bildschirme */
-const SCREENS = { home: '#home', setup: '#setup', game: '#game', players: '#viewPlayers', stats: '#viewStats' };
+const SCREENS = { home: '#home', setup: '#setup', game: '#game', players: '#viewPlayers', stats: '#viewStats', train: '#viewTrain' };
 let scr = 'home', topArm = 0, statPid = null;
-function resetTop() { clearTimeout(topArm); topArm = 0; $('#btnTop').textContent = scr === 'game' ? 'Spiel beenden' : '‹ Start'; }
+function resetTop() { clearTimeout(topArm); topArm = 0; $('#btnTop').textContent = scr === 'game' ? (S && S.train ? 'Training beenden' : 'Spiel beenden') : '‹ Start'; }
 function go(v) {
-  scr = v; document.body.classList.toggle('ingame', v === 'game');
+  scr = v; document.body.classList.toggle('ingame', v === 'game'); document.body.classList.toggle('onhome', v === 'home');
   Object.keys(SCREENS).forEach(k => { $(SCREENS[k]).hidden = k !== v; });
   $('#btnTop').hidden = v === 'home'; resetTop();
   if (v === 'home') renderHome();
   if (v === 'setup') { initSlots(); renderSetup(); }
   if (v === 'players') renderPlayersView();
   if (v === 'stats') renderStats();
+  if (v === 'train') renderTrainMenu();
   window.scrollTo(0, 0);
 }
 function leaveGame(to) { clearTimeout(advTimer); clearTimeout(cpuTimer); S = null; if (cam.mode !== 'off') stopCam(); go(to); }
@@ -1341,13 +1559,15 @@ function doNextLeg() {
 $('#btnNextLeg').addEventListener('click', doNextLeg);
 $('#btnTop').addEventListener('click', () => {
   if (scr === 'game') {
-    const running = S && S.matchWinner < 0 && hist.length > 0;
+    const tr = S && S.train, running = S && (tr ? S.winner < 0 && S.train.darts > 0 : S.matchWinner < 0 && hist.length > 0);
     if (running && !topArm) { $('#btnTop').textContent = 'Wirklich beenden?'; topArm = setTimeout(resetTop, 3000); return; }
+    if (tr) { saveOpenTrain(); leaveGame('train'); return; }
     leaveGame('home'); return;
   }
   go('home');
 });
 $('#tGame').addEventListener('click', () => go('setup'));
+$('#tTrain').addEventListener('click', () => go('train'));
 $('#tPlayers').addEventListener('click', () => go('players'));
 $('#tStats').addEventListener('click', () => go('stats'));
 $('#goPlayers').addEventListener('click', () => go('players'));
@@ -1355,6 +1575,7 @@ $('#goPlayers').addEventListener('click', () => go('players'));
 function renderHome() {
   const pl = getPlayers().length, gs = new Set(getGames().map(g => g.mid || g.id)).size;
   $('#homePl').textContent = pl ? pl + (pl === 1 ? ' Spieler gespeichert' : ' Spieler gespeichert') : 'Noch keine Spieler. Hier legst du sie an.';
+  const tn = getTrain().length; $('#homeTr').textContent = tn ? tn + (tn === 1 ? ' Trainingseinheit gespeichert' : ' Trainingseinheiten gespeichert') : 'Around the Clock, Cricket und 41–60 Double Out';
   $('#homeSt').textContent = gs ? gs + (gs === 1 ? ' Spiel erfasst' : ' Spiele erfasst') : 'Noch keine Spiele erfasst.';
 }
 
@@ -1364,6 +1585,7 @@ function deletePlayer(id) {
   const strip = g => ({ ...g, win: g.win === id ? null : g.win, players: g.players.map(p => p.pid === id ? { ...p, pid: null } : p) });
   store.set('dart.games', getGames().map(strip));
   store.set('dart.matches', getMatches().map(strip));
+  store.set('dart.train', getTrain().filter(r => r.pid !== id));
   renderPlayersView();
 }
 function renderPlayersView() {
@@ -1475,15 +1697,17 @@ function cpuStep(tok) {
   toast('Computer: ' + d.label + ' · ' + d.score + (S.bust ? ' · überworfen' : S.winner >= 0 ? ' · Checkout!' : ''));
   if (S.pending && S.winner < 0) advTimer = setTimeout(() => doNext(), ADVANCE_MS);
 }
-function afterChange() { if (S.pending && !isCpu()) cam.waitPull = true; if (S.winner >= 0) upsertGame(); if (S.matchWinner >= 0) upsertMatch(); renderGame(); renderPad(); cpuKick(); }
+function afterChange() {
+  if (S.train) { if (S.pending) cam.waitPull = true; if (S.winner >= 0) upsertTrain(); renderGame(); renderPad(); return; }
+  if (S.pending && !isCpu()) cam.waitPull = true; if (S.winner >= 0) upsertGame(); if (S.matchWinner >= 0) upsertMatch(); renderGame(); renderPad(); cpuKick(); }
 function doDart(d, fromCam) {
   if (!S || S.pending || S.winner >= 0) return false;
   if (isCpu()) { if (!fromCam) toast('Der Computer ist dran.'); return false; }
   clearTimeout(advTimer);
-  hist.push(JSON.stringify(S)); applyDart(S, d); sel = -1;
+  hist.push(JSON.stringify(S)); if (S.train) trainDart(S, d); else applyDart(S, d); sel = -1;
   afterChange();
   if (S.pending && S.winner < 0) advTimer = setTimeout(() => doNext(true), ADVANCE_MS);
-  toast((fromCam ? 'Erkannt: ' : '') + d.label + ' · ' + d.score + (S.bust ? ' · überworfen' : ''));
+  toast((fromCam ? 'Erkannt: ' : '') + d.label + ' · ' + (S.train ? S.note : d.score + (S.bust ? ' · überworfen' : '')));
   safe(() => navigator.vibrate && navigator.vibrate(fromCam ? 60 : 20));
   return true;
 }
@@ -1491,13 +1715,13 @@ const cpuAt = snap => { const o = JSON.parse(snap); return !!o.players[o.cur].cp
 function undo() {
   let k = hist.length - 1; while (k >= 0 && cpuAt(hist[k])) k--;
   if (k < 0) return;
-  clearTimeout(advTimer); clearTimeout(cpuTimer); S = JSON.parse(hist[k]); hist.length = k; if (S.winner < 0) removeGame(); if (S.matchWinner < 0) removeMatch(); sel = -1; cam.ref = null; cam.waitPull = false; cam.sawMotion = false; afterChange(); }
+  clearTimeout(advTimer); clearTimeout(cpuTimer); S = JSON.parse(hist[k]); hist.length = k; if (S.winner < 0) { removeGame(); if (S.train) removeTrain(); } if (S.matchWinner < 0) removeMatch(); sel = -1; cam.ref = null; cam.waitPull = false; cam.sawMotion = false; afterChange(); }
 function doNext() {
   if (!S || !S.pending || S.winner >= 0) return;
   clearTimeout(advTimer);
-  hist.push(JSON.stringify(S)); advance(S); sel = -1;
+  hist.push(JSON.stringify(S)); if (S.train) trainNext(S); else advance(S); sel = -1;
   afterChange();
-  toast('Jetzt dran: ' + S.players[S.cur].name);
+  toast(S.train ? 'Nächste Runde' : 'Jetzt dran: ' + S.players[S.cur].name);
 }
 function replaceDart(i, d) {
   const rest = S.turn.slice(i + 1), k = S.turn.length - i;
@@ -1558,9 +1782,11 @@ function renderSum() {
   }
 }
 function syncMode() {
+  const tr = !!(S && S.train), m = tr ? 'dart' : inputMode;
+  $('#segMode').parentElement.hidden = tr;
   document.querySelectorAll('#segMode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === inputMode)));
-  $('#padDart').hidden = inputMode !== 'dart'; $('#padSum').hidden = inputMode !== 'sum';
-  renderSum();
+  $('#padDart').hidden = m !== 'dart'; $('#padSum').hidden = m !== 'sum';
+  if (!tr) renderSum();
 }
 const multiMatch = () => !trivialCfg(S.cfg), showSets = () => S.cfg.setsToWin > 1;
 function matchLabel(c) {
@@ -1587,13 +1813,16 @@ function renderSummary() {
   const perfect = S.start === 501 && w.darts === 9;
   $('#winOut').className = perfect ? 'perfect' : '';
   $('#winOut').textContent = (perfect ? 'Neun-Darter! ' : '') + (c ? 'Ausgecheckt von ' + c.from + ' mit ' + (c.sum ? c.darts + (c.darts === 1 ? ' Dart' : ' Darts') : c.labels.join(' · ')) : '');
+  const between = multi && !over; // zwischen Legs und Sets nur der Zwischenstand, die Auswertung kommt am Ende
+  $('#winOut').hidden = between; $('#winTable').parentElement.hidden = between;
   const t = $('#winTable'); t.replaceChildren();
-  const head = el('tr'); ['Spieler', 'Darts', 'Ø pro 3', 'Rest'].concat(multi ? ['Ø Match'] : []).forEach(h => head.append(el('th', '', h))); t.append(head);
+  if (between) return;
+  const head = el('tr');
+  (multi ? ['Spieler'].concat(showSets() ? ['Sets'] : [], ['Legs', 'Darts', 'Ø pro 3']) : ['Spieler', 'Darts', 'Ø pro 3', 'Rest']).forEach(h => head.append(el('th', '', h))); t.append(head);
   S.players.forEach((p, i) => {
     const r = el('tr', i === S.winner ? 'win' : '');
-    r.append(el('td', '', p.name), el('td', '', String(p.darts)), el('td', '', p.darts ? (p.pts / p.darts * 3).toFixed(1) : '–'),
-      el('td', '', i === S.winner && c ? '0 (von ' + c.from + ')' : String(p.rem)));
-    if (multi) r.append(el('td', '', p.tdarts ? (p.tpts / p.tdarts * 3).toFixed(1) : '–'));
+    if (multi) { r.append(el('td', '', p.name)); if (showSets()) r.append(el('td', '', String(p.sets))); r.append(el('td', '', String(p.lw)), el('td', '', String(p.tdarts)), el('td', '', p.tdarts ? (p.tpts / p.tdarts * 3).toFixed(1) : '–')); }
+    else r.append(el('td', '', p.name), el('td', '', String(p.darts)), el('td', '', p.darts ? (p.pts / p.darts * 3).toFixed(1) : '–'), el('td', '', i === S.winner && c ? '0 (von ' + c.from + ')' : String(p.rem)));
     t.append(r);
   });
 }
@@ -1604,11 +1833,20 @@ function enter(d) {
   if (!doDart(d)) toast('Die Runde ist zu Ende. Tippe auf „Nächster Spieler“.');
 }
 $('#btnUndo').addEventListener('click', undo);
+$('#btnUndoEnd').addEventListener('click', undo);
+$('#btnTUndoEnd').addEventListener('click', undo);
 $('#btnNext').addEventListener('click', () => doNext());
 
 /* Anzeige */
 function renderGame() {
   if (!S) return;
+  const tr = !!S.train;
+  const fin = S.winner >= 0 && (tr || !multiMatch() || S.matchWinner >= 0);
+  $('#game').classList.toggle('final', fin);
+  $('#btnUndoEnd').hidden = !(fin && !tr);
+  $('#trainBox').hidden = !tr; $('#players').hidden = tr; $('#turnCard').hidden = tr;
+  if (tr) { $('#matchInfo').hidden = true; $('#winBox').hidden = true; renderTrain(); return; }
+  $('#trainSum').hidden = true;
   renderMatchInfo();
   const P = $('#players'); P.replaceChildren();
   S.players.forEach((p, i) => {
@@ -1652,6 +1890,131 @@ function renderGame() {
   $('#winBox').hidden = S.winner < 0; $('#game').classList.toggle('won', S.winner >= 0);
   if (S.winner >= 0) renderSummary();
 }
+
+/* ---------- Training ---------- */
+const TRAIN_INFO = {
+  clock: { name: 'Around the Clock', desc: 'Triff nacheinander die 1 bis 20 und zum Schluss das Bull. Single, Double und Triple zählen.' },
+  cricket: { name: 'Cricket', desc: 'Schließe 20, 19, 18, 17, 16, 15 und das Bull mit je 3 Marks. Double zählt 2, Triple 3.' },
+  finish: { name: '41–60 Double Out', desc: '3 Darts Zeit, die Zahl auszumachen. Geschafft: Zahl +1. Verfehlt: Zahl −1.' }
+};
+const f1 = v => v.toFixed(1);
+const polar = (cx, cy, r, a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+const arcPath = (cx, cy, r, a0, a1) => { const p0 = polar(cx, cy, r, a0), p1 = polar(cx, cy, r, a1); return 'M' + f1(p0[0]) + ' ' + f1(p0[1]) + ' A' + r + ' ' + r + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + f1(p1[0]) + ' ' + f1(p1[1]); };
+function clockViz(t) {
+  let s = '<svg viewBox="0 0 220 220"><circle class="g" cx="110" cy="110" r="88"/>';
+  for (let n = 1; n <= 20; n++) { const p = polar(110, 110, 88, (n - 1) * 18), cls = n <= t.idx ? 'done' : n === t.idx + 1 ? 'cur' : '';
+    s += '<g class="nd ' + cls + '"><circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="12.5"/><text x="' + f1(p[0]) + '" y="' + f1(p[1] + 4.5) + '">' + n + '</text></g>'; }
+  const bull = t.idx >= 20;
+  s += '<circle class="core' + (t.idx >= 21 ? ' done' : '') + '" cx="110" cy="110" r="46"/><circle class="core2" cx="110" cy="110" r="34"/>';
+  s += bull ? '<text x="110" y="122" style="font-size:30px">Bull</text>' : '<text class="big" x="110" y="128">' + (t.idx + 1) + '</text>';
+  return s + '</svg>';
+}
+function cricketViz(t) {
+  let s = '<svg viewBox="0 0 308 92">';
+  CRICKET_T.forEach((n, i) => {
+    const cx = 30 + i * 41.3, cy = 46, m = t.marks[i], cls = m >= 3 ? 'done' : m > 0 ? 'part' : '';
+    for (let k = 0; k < 3; k++) s += '<path class="mk' + (k < m ? ' on' : '') + '" d="' + arcPath(cx, cy, 22, k * 120 + 12, k * 120 + 108) + '"/>';
+    s += '<g class="cl ' + cls + '"><circle cx="' + f1(cx) + '" cy="' + cy + '" r="16"/><text x="' + f1(cx) + '" y="' + (cy + 6) + '"' + (n === 25 ? ' style="font-size:13px"' : '') + '>' + (n === 25 ? 'Bull' : n) + '</text></g>';
+  });
+  return s + '</svg>';
+}
+function finishViz(t, S) {
+  const all = t.done && t.last === 'ok' && t.level >= TRAIN_MAX, lv = t.level - TRAIN_MIN;
+  let s = '<svg viewBox="0 0 220 220">';
+  for (let i = 0; i < 20; i++) s += '<path class="sg' + (all || i < lv ? ' on' : i === lv ? ' cur' : '') + '" d="' + arcPath(110, 110, 92, i * 18 + 2, i * 18 + 16) + '"/>';
+  const turn = S ? S.turn.length : 0, pend = S && S.pending;
+  s += '<text class="big" style="font-size:66px" x="110" y="124">' + t.level + '</text>';
+  s += '<text class="mid" x="110" y="150">' + (pend ? (t.last === 'ok' ? 'Geschafft' : t.last === 'bust' ? 'Überworfen' : 'Verfehlt') : 'Rest ' + t.rem) + '</text>';
+  for (let i = 0; i < 3; i++) s += '<circle class="dot' + (i < turn ? ' on' : '') + '" cx="' + (90 + i * 20) + '" cy="172" r="6"/>';
+  return s + '<text class="mid" style="font-size:13px" x="110" y="199">41 bis 60</text></svg>';
+}
+const trainViz = (t, S) => t.mode === 'clock' ? clockViz(t) : t.mode === 'cricket' ? cricketViz(t) : finishViz(t, S);
+const trainBestText = (r, mode) => !r ? 'Noch kein Wert' : mode === 'finish' ? 'Bestwert: Stufe ' + r.max + ' · ' + r.ok + (r.ok === 1 ? ' Checkout' : ' Checkouts') : 'Bestwert: ' + r.darts + ' Darts';
+function upsertTrain() { if (!S || !S.train) return; const r = trainRecord(S); if (!r.done) return; store.set('dart.train', getTrain().filter(x => x.id !== r.id).concat([r])); }
+function removeTrain() { if (S && S.gid) store.set('dart.train', getTrain().filter(x => x.id !== S.gid)); }
+function saveOpenTrain() { if (S && S.train && S.winner < 0 && S.train.mode === 'finish' && S.train.ok + S.train.fail > 0) { trainFinish(S); upsertTrain(); } }
+function renderTrainMenu() {
+  const pl = getPlayers(), sl = $('#trPlayer'), cur = store.get('dart.trainPid', null);
+  sl.replaceChildren(); const g = el('option', '', 'Gast (ohne Statistik)'); g.value = ''; sl.append(g);
+  pl.forEach(p => { const o = el('option', '', p.name); o.value = p.id; sl.append(o); });
+  sl.value = pl.some(p => p.id === cur) ? cur : '';
+  renderModeCards();
+}
+function renderModeCards() {
+  const pid = $('#trPlayer').value || null, recs = getTrain(), box = $('#modeList'); box.replaceChildren();
+  const prev = { clock: { mode: 'clock', idx: 8 }, cricket: { mode: 'cricket', marks: [3, 3, 2, 1, 0, 0, 0] }, finish: { mode: 'finish', level: 49, rem: 49, last: '', done: false } };
+  Object.keys(TRAIN_INFO).forEach(m => {
+    const b = el('button', 'mode m-' + m); b.type = 'button'; b.dataset.mode = m;
+    const txt = el('span'); txt.append(el('span', 'm-title', TRAIN_INFO[m].name), el('span', 'm-desc', TRAIN_INFO[m].desc), el('span', 'm-best', trainBestText(trainBest(recs, m, pid), m)));
+    const art = el('span', 'tz'); art.innerHTML = trainViz(prev[m], null);
+    b.append(txt, art); box.append(b);
+  });
+}
+$('#trPlayer').addEventListener('change', e => { store.set('dart.trainPid', e.target.value || null); renderModeCards(); });
+$('#modeList').addEventListener('click', e => { const b = e.target.closest('button.mode'); if (b) startTrain(b.dataset.mode, $('#trPlayer').value || null); });
+function startTrain(mode, pid) {
+  const pl = getPlayers().find(p => p.id === pid);
+  clearTimeout(advTimer); clearTimeout(cpuTimer);
+  S = newTrain(mode, pl ? pl.name : 'Gast', pl ? pl.id : null);
+  S.gid = 't' + uid(); S.ts = Date.now();
+  hist = []; sel = -1; mult = 1; cam.ref = null; cam.waitPull = false; cam.sawMotion = false; sumVal = ''; sumAsk = null;
+  go('game'); renderGame(); renderPad(); setTab('cam');
+}
+function endTrain() {
+  if (!S || !S.train || S.winner >= 0) return;
+  clearTimeout(advTimer); hist.push(JSON.stringify(S)); trainFinish(S); afterChange();
+}
+function renderTrain() {
+  const t = S.train, I = TRAIN_INFO[t.mode], won = S.winner >= 0;
+  $('#game').classList.toggle('won', won); $('#game').classList.remove('cpuTurn');
+  $('#trainBox').className = 'card trainbox m-' + t.mode; $('#trainBox').hidden = won;
+  $('#trainViz').innerHTML = trainViz(t, S);
+  $('#trainTitle').textContent = I.name;
+  $('#trainStat').textContent = t.darts + ' Darts · Runde ' + t.rounds;
+  let line = '';
+  if (t.mode === 'clock') { const tg = clockTarget(t); line = 'Ziel: ' + (tg === 25 ? 'Bull' : tg) + ' · noch ' + (21 - t.idx) + (21 - t.idx === 1 ? ' Ziel' : ' Ziele'); }
+  else if (t.mode === 'cricket') { const open = CRICKET_T.map((n, i) => t.marks[i] < 3 ? (n === 25 ? 'Bull' : n) + '×' + (3 - t.marks[i]) : null).filter(Boolean); line = open.length ? 'Offen: ' + open.join(' · ') : 'Alles zu'; }
+  else if (S.pending) line = 'Ziel war ' + t.from + ' · neues Ziel ' + t.level;
+  else { const co = checkout(t.rem, 3 - S.turn.length, true); line = 'Ziel ' + t.level + ' · Rest ' + t.rem + (co ? ' · ' + co.join(' · ') : ''); }
+  $('#trainLine').textContent = line;
+  const sl = $('#trainSlots'); sl.replaceChildren();
+  for (let i = 0; i < 3; i++) { const d = S.turn[i], b = el('div', 'slot' + (d ? ' full' : '')); if (d) b.append(el('b', '', d.label), el('span', '', d.score + ' Pkt')); else b.append(el('span', '', 'Pfeil ' + (i + 1))); sl.append(b); }
+  $('#trainNote').textContent = S.pending ? (S.note ? S.note + '. ' : '') + 'Runde beendet, bitte Pfeile ziehen.' : S.note || (t.mode === 'finish' ? '3 Darts für ' + t.rem + ' mit Double Out.' : 'Wirf los.');
+  $('#btnTUndo').disabled = !hist.length;
+  $('#btnTNext').hidden = !(S.pending && !won);
+  $('#btnTDone').hidden = !(t.mode === 'finish' && !won);
+  $('#trainSum').hidden = !won;
+  if (won) renderTrainSum();
+}
+function renderTrainSum() {
+  const t = S.train, I = TRAIN_INFO[t.mode], r = trainRecord(S), pid = S.players[0].pid || null;
+  const best = trainBest(getTrain().filter(x => x.id !== S.gid), t.mode, pid);
+  $('#tsLbl').textContent = I.name + ' · ' + S.players[0].name;
+  const rows = [];
+  if (t.mode === 'finish') {
+    const n = t.ok + t.fail;
+    $('#tsTitle').textContent = n ? 'Stufe ' + t.max + ' erreicht' : 'Noch keine Versuche';
+    rows.push(['Höchste Stufe', t.max], ['Checkouts', t.ok], ['Verfehlt', t.fail], ['Quote', n ? Math.round(t.ok / n * 100) + ' %' : '–'], ['Längste Serie', t.best], ['Darts', t.darts]);
+  } else if (t.mode === 'clock') {
+    $('#tsTitle').textContent = 'Geschafft in ' + t.darts + ' Darts';
+    rows.push(['Darts', t.darts], ['Runden', t.rounds], ['Trefferquote', Math.round(t.hits / t.darts * 100) + ' %']);
+  } else {
+    $('#tsTitle').textContent = 'Alles zu in ' + t.darts + ' Darts';
+    rows.push(['Darts', t.darts], ['Runden', t.rounds], ['Marks pro 3 Darts', r.mpr.toFixed(2).replace('.', ',')]);
+  }
+  const tb = $('#tsTable'); tb.replaceChildren();
+  rows.forEach(([a, b]) => { const tr = el('tr'); tr.append(el('th', '', a), el('td', '', String(b))); tb.append(tr); });
+  const rec = $('#tsRecord');
+  if (!r.done) rec.textContent = 'Zu wenige Versuche für eine Wertung.';
+  else if (trainBetter(r, best, t.mode)) rec.textContent = best ? 'Neue Bestleistung! Vorher: ' + trainBestText(best, t.mode).replace('Bestwert: ', '') : 'Erste Wertung in diesem Modus.';
+  else rec.textContent = trainBestText(best, t.mode);
+}
+$('#btnTUndo').addEventListener('click', undo);
+$('#btnTNext').addEventListener('click', () => doNext());
+$('#btnTDone').addEventListener('click', endTrain);
+$('#btnTAgain').addEventListener('click', () => startTrain(S.train.mode, S.players[0].pid));
+$('#btnTMenu').addEventListener('click', () => leaveGame('train'));
+$('#btnTHome').addEventListener('click', () => leaveGame('home'));
 
 /* Tippen */
 function renderPad() {
